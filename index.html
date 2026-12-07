@@ -1,0 +1,405 @@
+<title>Mussoorie Rishikesh Trip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel poster, bright and friendly
+   IDEA a printed trip infographic (like the one Gurpreet shared): mountain banner, one green-headed card per day with a real photo
+   PICTURE the photo banner plus nine day cards with real place photos; a true-scale route map below
+   COLOUR fresh white-mint ground, forest green headers, pink for Rishikesh, sun yellow for travel, blue for Haridwar
+   TYPE Dancing Script for the title, Outfit headings, Inter text
+   LAYOUT laptop: banner with title and total, 3x3 day cards, stay/route/tips row, photo strip, map, money, to-do; phone: one column, day cards as photo rows */
+:root{color-scheme:light dark;--bg:light-dark(#f4f9f3,#0f1a14);--card:light-dark(#ffffff,#16241c);--ink:light-dark(#17321f,#e6f1e8);--soft:light-dark(#5b6f60,#9fb5a5);--green:light-dark(#1f6b45,#2f8a5a);--green2:light-dark(#164f33,#0c2c1c);--mint:light-dark(#e6f2e7,#1b2e22);--pink:light-dark(#c2385e,#f18aa6);--pinkbg:light-dark(#fde6ec,#3a1f28);--sun:light-dark(#9a6a00,#f2c85a);--sunbg:light-dark(#fff3cf,#3a3018);--blue:light-dark(#2068a0,#7cc0f0);--bluebg:light-dark(#e1eff9,#172c3a);--river:light-dark(#2a8fc4,#5cc0ee);--gold:light-dark(#e8a317,#f3b443);--line:light-dark(#dbe8dc,#2a3d30);--sky:light-dark(#e4f1f6,#16302e);--hill:light-dark(#dcebdc,#1d3326);--hill2:light-dark(#cfe3d0,#22402e);--hillink:light-dark(#7fa588,#4f7a5c);--rail:light-dark(#3b3b3b,#d0d0d0);--mapbg:light-dark(#f7fbf7,#122019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--green);font-weight:600}
+h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.hero{position:relative;min-height:clamp(300px,34vw,420px);display:flex;align-items:flex-end;background:url(img/laltibba.jpg) center 70%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 10%,color-mix(in srgb,var(--bg) 70%,transparent) 62%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.hero h1{font:700 clamp(46px,7vw,86px)/1 "Dancing Script",cursive;color:var(--green2);margin:0;text-shadow:0 2px 12px rgba(255,255,255,.7)}
+:root[data-theme=dark] .hero h1{color:#e8f5ea;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#e8f5ea;text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+.pillrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.pill{background:var(--green);color:#fff;border-radius:99px;padding:7px 16px;font:600 17px Outfit,sans-serif;white-space:nowrap}
+.pill2{background:var(--card);border-radius:99px;padding:7px 14px;font-size:15px;border:1px solid var(--line)}
+.total{background:var(--gold);color:#1d1400;border-radius:18px;padding:12px 18px;border:0;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.total b{display:block;font:700 clamp(32px,4vw,44px)/1 Outfit,sans-serif}
+.total span{font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hd h2{font-size:clamp(24px,3vw,32px);display:flex;align-items:center;gap:10px}
+.hd h2 i{font-style:normal;background:var(--green);color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+.hint{color:var(--soft);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.day:hover,.day:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,60,35,.14);outline:none}
+.dh{background:var(--green);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline}
+.dh b{font:700 22px Outfit,sans-serif}
+.dh span{font-size:14px;opacity:.9}
+.db{padding:12px 14px 10px;display:grid;gap:6px;flex:1;align-content:start}
+.chip{justify-self:start;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.c-travel{background:var(--sunbg);color:var(--sun)}.c-dun{background:var(--mint);color:var(--green)}.c-mus{background:var(--mint);color:var(--green)}.c-ris{background:var(--pinkbg);color:var(--pink)}.c-har{background:var(--bluebg);color:var(--blue)}
+.db h3{font-size:20px}
+.db ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink)}
+.db li{margin:2px 0}
+.ph{aspect-ratio:16/9;overflow:hidden;background:var(--sky)}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.df{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.df b{font:700 17px Outfit,sans-serif;white-space:nowrap}
+.df span{color:var(--green);font-weight:600}
+.row3{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.panel h3{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.panel h3 i{font-style:normal;background:var(--green);color:#fff;border-radius:8px;padding:2px 8px;font-size:15px}
+.stay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;border:0;width:100%;text-align:left;font:inherit;color:inherit}
+.stay b{font:600 18px Outfit,sans-serif}
+.stay small{grid-column:1;color:var(--soft);font-size:13px}
+.stay i{font-style:normal;font-weight:700;white-space:nowrap;grid-row:1/3;grid-column:2;text-align:right}
+.route{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.rs{display:grid;justify-items:center;gap:4px;text-align:center;cursor:pointer;background:none;border:0;font:inherit;color:inherit;padding:0;flex:1}
+.rs .circ{width:clamp(52px,6vw,78px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 2px var(--green);background:var(--mint);display:grid;place-items:center}
+.rs .circ img{width:100%;height:100%;object-fit:cover}
+.rs b{font:600 14px Outfit,sans-serif}
+.rs small{color:var(--soft);font-size:12px}
+.arr{color:var(--green);font-weight:700;margin-top:clamp(16px,2vw,28px)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.tips li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.tips li::before{content:"✓";background:var(--green);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.dest{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.dest img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;transition:transform .15s}
+.dest:hover img{transform:scale(1.04)}
+.dest b{display:block;font:600 14px/1.2 Outfit,sans-serif;margin-top:6px}
+.dest small{color:var(--soft);font-size:12px}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.fig{position:relative;height:clamp(380px,36vw,460px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{cursor:pointer}
+.hotels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column}
+.hotel .ph{aspect-ratio:3/2;position:relative}
+.hotel .sc{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;border-radius:8px;padding:2px 9px;font:700 17px Outfit,sans-serif}
+.hotel .db small{color:var(--soft)}
+.money{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.donut{position:relative;aspect-ratio:1}
+.donut svg{width:100%;height:100%}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.donut .mid b{font:700 30px Outfit,sans-serif}
+.donut .mid span{color:var(--soft);font-size:13px}
+.seg{cursor:pointer}
+.legend{display:grid;gap:10px}
+.lg{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.dot{width:16px;height:16px;border-radius:5px}
+.lg b{font:600 17px Outfit,sans-serif}
+.lg small{display:block;color:var(--soft);font-size:13px}
+.lg i{font:700 19px Outfit,sans-serif;font-style:normal;white-space:nowrap}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px}
+.todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.td{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.td svg{width:54px;height:54px;border-radius:10px;background:var(--sky)}
+.td b{font:600 16px/1.2 Outfit,sans-serif;display:block}
+.td small{color:var(--soft);font-size:13px}
+.foot{background:var(--green2);color:#d6eadb;font-size:14px}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(6,20,12,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sp{background:var(--card);color:var(--ink);border-radius:22px;width:min(680px,100%);max-height:88vh;overflow:auto;position:relative}
+.sp .art img,.sp .art svg{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;background:var(--sky)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.gal img{width:100%;height:200px;object-fit:cover}
+.pb{padding:18px 22px 24px}
+.pb h3{font-size:28px;margin:6px 0 10px}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#17321f;font-size:22px;cursor:pointer;z-index:2}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:8px 0 0}
+.tl dt{font:600 15px Outfit,sans-serif;color:var(--green);white-space:nowrap}
+.tl dd{margin:0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin:12px 0}
+.sub div{background:var(--mint);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--soft)}
+.sub b{display:block;font:700 20px Outfit,sans-serif;color:var(--ink)}
+.items{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.items td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.items td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{background:var(--green);color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:14px;border:0;font-family:inherit;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.warn{background:var(--sunbg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.rm{position:relative;display:grid;grid-template-columns:clamp(84px,11vw,150px) minmax(0,1fr);row-gap:14px;padding-block:44px 54px}
+.rm>svg{position:absolute;left:0;top:0;width:clamp(84px,11vw,150px);height:100%;z-index:0;pointer-events:none;overflow:visible}
+.mk{grid-column:1;position:relative;z-index:1;display:grid;justify-items:center;align-content:start;padding-top:6px}
+.pin{width:clamp(64px,8vw,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--card);box-shadow:0 0 0 3px var(--green),0 6px 16px rgba(0,0,0,.2);background:var(--sky)}
+.pin img,.pin svg{width:100%;height:100%;object-fit:cover;display:block}
+.num{margin-top:-12px;position:relative;background:var(--gold);color:#1d1400;border-radius:99px;padding:2px 10px;font:700 13px Outfit,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.dc{grid-column:2;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,26vw,320px)}
+.dc .ph{aspect-ratio:auto;min-height:100%;grid-column:2;grid-row:1/3}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px 6px}
+.dtop .when{background:var(--green);color:#fff;border-radius:99px;padding:3px 12px;font:600 14px Outfit,sans-serif;white-space:nowrap}
+.dtop h3{font-size:clamp(19px,2vw,23px);flex-basis:100%}
+.dtop .cost{margin-left:auto;font:700 17px Outfit,sans-serif;white-space:nowrap}
+.sched{list-style:none;margin:0;padding:4px 16px 14px;display:grid;gap:0}
+.sched li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;padding:7px 0;border-top:1px dashed var(--line)}
+.sched time{font:700 15px Outfit,sans-serif;color:var(--green);white-space:nowrap}
+.sched .what{font-size:15px}
+.sched .where{grid-column:2;font-size:13px;color:var(--soft)}
+.sched .where a{font-weight:600;text-decoration:none}
+.dmore{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);grid-column:1}
+.dmore button{background:none;border:0;color:var(--green);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px 0}
+.hop{grid-column:2;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);padding:2px 4px}
+.hop b{background:var(--sunbg);color:var(--sun);border-radius:99px;padding:3px 12px;font:600 14px Outfit,sans-serif;white-space:nowrap}
+.flag{grid-column:2;font:700 15px Outfit,sans-serif;align-self:center}
+@media(max-width:760px){.dc{grid-template-columns:minmax(0,1fr)}.dc .ph{grid-column:1;grid-row:auto;aspect-ratio:16/9;order:-1}.dmore{grid-column:1}}
+@media(max-width:480px){.sched li{grid-template-columns:46px minmax(0,1fr)}.rm{grid-template-columns:64px minmax(0,1fr)}.rm>svg{width:64px}.pin{width:52px}.num{font-size:11px;padding:1px 6px}}
+.dnote{grid-column:1;margin:0 16px 12px;background:var(--sunbg);border-radius:10px;padding:8px 12px;font-size:14px}
+.dmore a{text-decoration:none}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;scroll-margin-top:20px}
+.bk:target{box-shadow:0 0 0 3px var(--gold)}
+.bkh{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bki{width:40px;height:40px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:20px}
+.bkh small{display:block;color:var(--soft);font-size:13px}
+.bkh b{font:600 17px/1.2 Outfit,sans-serif}
+.bkh .bst{grid-column:2;justify-self:start;width:max-content!important;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.bst.todo{background:var(--pinkbg);color:var(--pink)}.bst.ok{background:var(--mint);color:var(--green)}
+.bk .kv{font-size:14px;gap:5px 12px}
+.bk .btns{margin-top:12px}
+.sched li{grid-template-columns:48px 72px minmax(0,1fr)!important;align-items:start}
+.th{width:72px;height:52px;border-radius:8px;overflow:hidden;background:var(--sky)}
+.th img,.th svg{width:100%;height:100%;object-fit:cover;display:block}
+.tx{display:grid;gap:1px}
+.sched .where{grid-column:auto}
+.tk{grid-column:1;margin:4px 16px 14px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--mint) 45%,var(--card));scroll-margin-top:20px}
+.tk.train{background:color-mix(in srgb,var(--sunbg) 60%,var(--card))}
+.tk .kv{font-size:14px;gap:5px 12px}
+.tkp{display:flex;gap:6px;margin:10px 0 2px}
+.tkp img{height:110px;flex:1;min-width:0;object-fit:cover;border-radius:10px}
+.dc.wide{grid-template-columns:minmax(0,1fr)}
+.dc.wide .dtop,.dc.wide .prep,.dc.wide .mapin,.dc.wide .money{grid-column:1}
+.prep{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:6px 16px 14px}
+.pi{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:10px}
+.pi>svg{width:54px;height:54px;border-radius:10px;background:var(--sky)}
+.pi b{font:600 16px Outfit,sans-serif;display:block}
+.pi small{color:var(--soft);font-size:13px}
+.pbody{font-size:14px}.pbody p{margin:6px 0}.pbody ul{margin:6px 0;padding-left:18px}.pi .btns{margin-top:8px}.pi .btn{padding:7px 11px;font-size:13px}
+.mapin{padding:0 16px 16px}.mapin>b{font:600 18px Outfit,sans-serif;display:block;margin-bottom:6px}
+.mapin .fig{border:1px solid var(--line);border-radius:14px;background:var(--mapbg)}
+.dc.wide .money{padding:10px 16px 18px}
+.dmore span{color:var(--soft)}
+@media(max-width:480px){.sched li{grid-template-columns:42px 56px minmax(0,1fr)!important}.th{width:56px;height:44px}.tkp img{height:80px}}
+a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--green,#2e8b57);text-underline-offset:3px}
+a.tl:hover{color:var(--green,#2e8b57)}
+a.what{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+a.what:hover{text-decoration-style:solid}
+.tlk{margin-top:8px;font-size:14px}.tlk a{color:var(--green,#2e8b57);font-weight:600}
+@media(max-width:1000px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3 .panel:nth-child(2){grid-column:1/-1;order:-1}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.hotels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.money{grid-template-columns:minmax(0,1fr)}.donut{max-width:280px;width:100%;margin:0 auto}.todo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig{height:640px}}
+@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}.day{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-areas:"h h" "p b" "f f"}.dh{grid-area:h}.day .ph{grid-area:p;aspect-ratio:auto;height:100%;min-height:130px}.db{grid-area:b}.df{grid-area:f}.row3,.hotels,.todo{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}#sheet{align-items:flex-end;padding:0}.sp{border-radius:22px 22px 0 0;max-height:92vh}}
+@media(prefers-reduced-motion:reduce){.day,.dest img{transition:none}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Uttarakhand Trip Roadmap</h1>
+      <div class="pillrow"><span class="pill">22 Jan (Fri) – 30 Jan (Sat)</span><span class="pill2">9 days · 7 hotel nights · Dehradun · Mussoorie · Rishikesh</span></div>
+    </div>
+    <button class="total" data-open="money:all"><span>Whole trip, 2 people</span><b id="tot"></b><span>tap for every rupee</span></button>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="hd"><h2><i>🛣</i>Trip roadmap</h2><span class="hint">What to do, when, and where · tap a 📍 place to open it in Maps</span></div>
+    <div class="rm" id="days"></div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="band foot"><div class="wrap">Photos from Google Maps. Hotel and train prices checked on Booking.com, OYO and confirmtkt on 6 Dec 2026; food, scooty, travel and gift amounts are estimates. Prices can change until you book.</div></footer>
+
+<div id="sheet" hidden><div class="sp" role="dialog" aria-modal="true"><button class="x" aria-label="Close" data-close>×</button><div id="sheetBody"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const S='var(--sky)';
+const ICON={
+train:`<rect x="0" y="0" width="160" height="100" fill="${S}"/><circle cx="130" cy="22" r="10" fill="#f6e7a8"/><path d="M0 78h160" stroke="#7a6a58" stroke-width="3"/><path d="M0 84h160" stroke="#7a6a58" stroke-width="2" stroke-dasharray="6 6"/><rect x="18" y="36" width="96" height="38" rx="9" fill="#1b6aa3"/><rect x="18" y="62" width="96" height="6" fill="#f3b443"/><g fill="#dff3ff">${[28,48,68,88].map(x=>`<rect x="${x}" y="44" width="14" height="10" rx="2"/>`).join('')}</g><rect x="114" y="44" width="22" height="30" rx="6" fill="#155583"/><circle cx="36" cy="76" r="5" fill="#333"/><circle cx="96" cy="76" r="5" fill="#333"/><circle cx="126" cy="76" r="5" fill="#333"/>`,
+mountain:`<rect width="160" height="100" fill="${S}"/><circle cx="34" cy="26" r="11" fill="#f3b443"/><path d="M0 100 L52 34 L82 70 L108 30 L160 100Z" fill="#3f7f6c"/><path d="M52 34 L62 47 L56 45 L48 50Z M108 30 L120 46 L112 43 L102 47Z" fill="#fff"/><path d="M0 100 L40 70 L80 92 L120 66 L160 100Z" fill="#14473b"/><g fill="#0e3329">${[20,34,128,142].map(x=>`<path d="M${x} 100 l6 -18 l6 18Z"/>`).join('')}</g>`,
+scooty:`<rect width="160" height="100" fill="${S}"/><path d="M0 70 Q40 52 80 64 T160 56 V100 H0Z" fill="#3f7f6c"/><path d="M0 86 Q60 74 160 84 V100 H0Z" fill="#8c7a66"/><g transform="translate(42 30)"><circle cx="14" cy="48" r="10" fill="#222"/><circle cx="14" cy="48" r="4" fill="#bbb"/><circle cx="70" cy="48" r="10" fill="#222"/><circle cx="70" cy="48" r="4" fill="#bbb"/><path d="M2 40 Q2 22 22 22 L40 22 Q46 22 46 28 L46 38 L56 38 L60 10 L67 10 L66 40 Q62 48 52 48 L24 48 Q4 48 2 40Z" fill="#d9534f"/><rect x="8" y="15" width="32" height="8" rx="4" fill="#333"/><path d="M63 10 V2 M55 2 H72" stroke="#333" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="16" r="3" fill="#f3b443"/></g>`,
+cafe:`<rect width="160" height="100" fill="${S}"/><path d="M0 100 L40 46 L70 78 L104 38 L160 100Z" fill="#3f7f6c"/><path d="M104 38 L114 52 L104 49 L96 54Z" fill="#fff"/><rect x="0" y="80" width="160" height="20" fill="#14473b"/><g transform="translate(52 40)"><path d="M0 14 h40 v20 a14 14 0 0 1 -14 14 h-12 a14 14 0 0 1 -14 -14Z" fill="#fff"/><path d="M40 20 a8 8 0 0 1 0 14" stroke="#fff" stroke-width="4" fill="none"/><path d="M12 8 q-4 -6 0 -12 M22 8 q-4 -6 0 -12 M32 8 q-4 -6 0 -12" stroke="#f3b443" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="-6" y="48" width="56" height="4" rx="2" fill="#8c5a2b"/></g>`,
+road:`<rect width="160" height="100" fill="${S}"/><path d="M0 100 L30 40 L60 72 L96 28 L160 100Z" fill="#3f7f6c"/><path d="M96 28 L106 42 L98 40 L90 44Z" fill="#fff"/><path d="M0 100 L50 70 L100 88 L160 64 V100Z" fill="#14473b"/><path d="M118 100 C120 86 70 86 74 74 S118 64 112 52" stroke="#e8dcc8" stroke-width="10" fill="none"/><path d="M118 100 C120 86 70 86 74 74 S118 64 112 52" stroke="#f3b443" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>`,
+bridge:`<rect width="160" height="100" fill="${S}"/><path d="M0 60 L40 30 L80 56 L120 26 L160 58 V100 H0Z" fill="#3f7f6c"/><rect y="70" width="160" height="30" fill="#0f8a8a"/><path d="M10 80 q20 -4 40 0 M70 88 q20 -4 40 0 M110 78 q20 -4 40 0" stroke="#bfeeee" stroke-width="2" fill="none"/><rect x="22" y="30" width="6" height="40" fill="#c9b79a"/><rect x="132" y="30" width="6" height="40" fill="#c9b79a"/><path d="M25 32 Q80 70 135 32" stroke="#555" stroke-width="2" fill="none"/><path d="M22 62 H138" stroke="#d9534f" stroke-width="4"/><g stroke="#555">${[40,55,70,85,100,115].map(x=>`<path d="M${x} ${62} V${46+Math.abs(x-80)/4.5}"/>`).join('')}</g>`,
+waterfall:`<rect width="160" height="100" fill="${S}"/><path d="M0 100 V20 L50 10 L62 100Z" fill="#3f7f6c"/><path d="M160 100 V24 L108 14 L98 100Z" fill="#14473b"/><rect x="62" y="12" width="40" height="76" fill="#8fd3e0"/><g stroke="#fff" stroke-width="3" opacity=".9">${[68,76,84,92].map(x=>`<path d="M${x} 14 V86"/>`).join('')}</g><ellipse cx="82" cy="90" rx="46" ry="9" fill="#0f8a8a"/><circle cx="72" cy="86" r="5" fill="#fff" opacity=".8"/><circle cx="92" cy="88" r="4" fill="#fff" opacity=".8"/>`,
+sunrise:`<rect width="160" height="100" fill="#f9d9a8"/><circle cx="80" cy="66" r="24" fill="#f39c12"/><g stroke="#f39c12" stroke-width="3">${[-60,-30,0,30,60].map(a=>`<path d="M${80+Math.sin(a*Math.PI/180)*30} ${66-Math.cos(a*Math.PI/180)*30} L${80+Math.sin(a*Math.PI/180)*40} ${66-Math.cos(a*Math.PI/180)*40}"/>`).join('')}</g><path d="M0 100 L36 58 L70 86 L110 52 L160 100Z" fill="#14473b"/><path d="M98 64 h24 l-12 -14Z" fill="#d9534f"/><rect x="104" y="64" width="12" height="10" fill="#fff"/>`,
+home:`<rect width="160" height="100" fill="${S}"/><path d="M0 84 H160 V100 H0Z" fill="#3f7f6c"/><path d="M50 50 L80 26 L110 50 V84 H50Z" fill="#fff"/><path d="M44 52 L80 22 L116 52" stroke="#d9534f" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="72" y="62" width="16" height="22" fill="#8c5a2b"/><path d="M80 48 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4Z" fill="#d9534f"/>`,
+ticket:`<rect width="160" height="100" fill="${S}"/><rect x="30" y="24" width="100" height="52" rx="8" fill="#fff"/><path d="M96 24 V76" stroke="#ccc" stroke-dasharray="4 4"/><rect x="40" y="36" width="44" height="6" rx="3" fill="#14473b"/><rect x="40" y="50" width="30" height="5" rx="2" fill="#aaa"/><rect x="40" y="62" width="38" height="5" rx="2" fill="#aaa"/><circle cx="113" cy="50" r="10" fill="#f3b443"/>`,
+bed:`<rect width="160" height="100" fill="${S}"/><rect x="26" y="40" width="10" height="44" fill="#8c5a2b"/><rect x="34" y="56" width="104" height="20" rx="4" fill="#fff"/><rect x="40" y="46" width="26" height="12" rx="6" fill="#dfe"/><rect x="66" y="56" width="72" height="20" rx="4" fill="#d9534f"/><rect x="34" y="76" width="104" height="6" fill="#8c5a2b"/><circle cx="126" cy="26" r="9" fill="#f6e7a8"/>`,
+coat:`<rect width="160" height="100" fill="${S}"/><g fill="#fff">${[[30,20],[120,30],[60,12],[140,70],[18,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><path d="M60 22 L80 30 L100 22 L118 34 L112 52 L104 48 V86 H56 V48 L48 52 L42 34Z" fill="#1b6aa3"/><path d="M80 30 V86" stroke="#0e3d63" stroke-width="2"/><rect x="62" y="56" width="12" height="8" rx="2" fill="#0e3d63"/><rect x="86" y="56" width="12" height="8" rx="2" fill="#0e3d63"/>`,
+id:`<rect width="160" height="100" fill="${S}"/><rect x="26" y="22" width="108" height="60" rx="8" fill="#fff"/><circle cx="52" cy="48" r="12" fill="#f3b443"/><rect x="40" y="62" width="24" height="10" rx="5" fill="#f3b443"/><rect x="74" y="38" width="48" height="6" rx="3" fill="#14473b"/><rect x="74" y="52" width="36" height="5" rx="2" fill="#aaa"/><rect x="74" y="64" width="42" height="5" rx="2" fill="#aaa"/><rect x="98" y="70" width="44" height="22" rx="4" fill="#3f9f6c"/><text x="120" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">₹</text>`};
+
+const svg=k=>`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ICON[k]}</svg>`;
+const L={irctc:"https://www.irctc.co.in/nget/train-search",go:"https://www.confirmtkt.com/rbooking-d/trains/from/LDH/to/DDN/23-01-2027",back:"https://www.confirmtkt.com/rbooking-d/trains/from/HW/to/LDH/30-01-2027",cm:"https://www.booking.com/hotel/in/naveen-kumar-house.html?checkin=2027-01-27&checkout=2027-01-30&group_adults=2&no_rooms=1&selected_currency=INR",emt:"https://www.easemytrip.com/mybooking/",oyo:"https://www.oyorooms.com/58851/",lux:"https://www.hotels.com/ho3617590720/luxury-inn-by-stotrak-hotels",map:q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)};
+L.cm=L.cm.replace('2030-01-30','2027-01-30');
+const btn=(t,h,o)=>`<a class="btn${o?' o':''}" href="${h}">${t}</a>`;
+const tlk=a=>a&&a.length?`<div class="tlk">${a.map(x=>`<a href="${x[1]}">${x[0]} ↗</a>`).join(" · ")}</div>`:"";
+const lk=a=>a?`<div class="btns">${a.map(x=>btn(x[0],x[1],x[2])).join('')}</div>`:'';
+const kv=a=>`<dl class="kv">${a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+const pic=p=>p.endsWith('.jpg')?`<img src="img/${p}" alt="">`:svg(p);
+
+const days=[
+{d:"22 Jan",w:"Fri night",c:"travel",cl:"Travel",t:"Ludhiana → Dehradun by night train",ph:"train",b:[],cost:200,spend:[["Auto to station",200]],bk:[["train1",""]],plan:[["22:45","Auto from home to the station","Ludhiana Junction railway station","home"],["23:45","Reach the platform, find the AC 3-tier coach","Ludhiana Junction railway station","ticket"],["00:15","Train 14632 leaves. Sleep, bedding is given","","train"]],note:"On IRCTC the date is 23 Jan, because the train leaves just after midnight on Friday night."},
+{d:"23 Jan",w:"Saturday",c:"dun",cl:"Dehradun",t:"Dehradun sightseeing",ph:"robbers.jpg",b:[],cost:1800,spend:[["Scooty day 1",500],["Petrol",200],["Robber's Cave entry",100],["Food",1000]],bk:[["scooty1",""],["hotel0",""]],plan:[["09:45","Train reaches Dehradun","Dehradun railway station","train"],["10:15","Pick scooty, 5 min walk from station (licence + Aadhaar + deposit)","Advance bike rental 64 Gandhi Rd Dehradun","advbike.jpg"],["11:00","Check in at Status Inn and rest (early check-in asked on call)","Hotel O by OYO Status Inn Rajpur Road Dehradun","bed"],["12:30","Lunch on Rajpur Road","Rajpur Road Dehradun","rajpur.jpg"],["14:00","Robber's Cave (Guchhupani): walk in the stream inside a rock gorge, carry slippers","Robbers Cave Guchhupani Dehradun","robbers.jpg"],["16:00","Maldevta: river valley views till sunset, 30 min ride","Maldevta Dehradun","maldevta.jpg"],["18:30","Evening at leisure: Paltan Bazaar, dinner","Paltan Bazaar Dehradun","paltan.jpg"]]},
+{d:"24 Jan",w:"Sunday",c:"mus",cl:"Mussoorie",t:"Mussoorie & Landour",ph:"laltibba.jpg",b:[],cost:2000,spend:[["Scooty day 2",500],["Petrol",200],["Lal Tibba telescope",200],["Food",1100]],bk:[["hotel1",""]],plan:[["08:30","Check out of Status Inn (by 11)","Hotel O by OYO Status Inn Rajpur Road Dehradun","bed"],["09:00","Ride up the hill, 35 km, about 1.5 h. Bags as backpacks","Kolukhet Mussoorie","kolukhet.jpg"],["10:30","Breakfast at Char Dukan","Char Dukan Landour","chardukan.jpg"],["11:30","Lal Tibba viewpoint, snow peaks on a clear day","Lal Tibba Mussoorie","laltibba.jpg"],["12:30","Sisters Bazaar and Landour Bakehouse","Landour Bakehouse","bakehouse.jpg"],["14:00","Check in at Luxury Inn (check-in is 2 PM)","Luxury Inn by Stotrak Hotels Mussoorie","lux-building.jpg"],["17:00","Mussoorie Mall Road walk, dinner","Mall Road Mussoorie","mallroad.jpg"]],note:"Riding up is cold. Gloves, jacket and helmet. Ride only in daylight."},
+{d:"25 Jan",w:"Monday",c:"mus",cl:"Mussoorie",t:"Dalai Hills & George Everest",ph:"georgeeverest.jpg",b:[],cost:2050,spend:[["Scooty day 3",500],["Petrol",150],["George Everest entry (about ₹200 each)",400],["Food",1000]],plan:[["09:00","Breakfast in Kulri","Kulri Bazaar Mussoorie","kulri.jpg"],["10:00","Dalai Hills: prayer flags and valley view","Dalai Hills Mussoorie","dalaihills.jpg"],["11:30","Happy Valley: Tibetan temple","Happy Valley Mussoorie","happyvalley.jpg"],["13:00","Lunch at Library Chowk","Library Chowk Mussoorie","cafe"],["14:30","George Everest Estate, then walk up to the peak","George Everest Peak Mussoorie","georgeeverest.jpg"],["17:30","Sunset from George Everest Peak, ride back before dark","George Everest Peak Mussoorie","sunrise"],["19:00","Dinner on Mall Road","Mall Road Mussoorie","mallroad.jpg"]]},
+{d:"26 Jan",w:"Tuesday",c:"mus",cl:"Dhanaulti",t:"Surkanda Devi & Dhanaulti",ph:"surkanda.jpg",b:[],cost:2300,spend:[["Scooty day 4",500],["Petrol",250],["Surkanda ropeway (about ₹225 each)",450],["Eco Park entry",100],["Food",1000]],plan:[["08:30","Leave early, Republic Day crowds. Ride to Kaddukhal, 33 km, about 1.5 h","Kaddukhal Surkanda Devi Ropeway","road"],["10:00","Surkanda Devi Temple: ropeway up (or 2 km trek)","Surkanda Devi Temple","surkanda.jpg"],["12:30","Lunch in Dhanaulti","Dhanaulti","cafe"],["13:30","Dhanaulti Eco Park","Dhanaulti Eco Park","dhanaulti.jpg"],["15:00","Ride back slowly, scenic views and relaxed time","Dhanaulti","road"],["17:00","Back at Luxury Inn, rest. Dinner in Kulri","Kulri Bazaar Mussoorie","lux-room.jpg"]],note:"Gurpreet's tip: a cab is easier for Surkanda and Dhanaulti. On the scooty, go slow and be back before dark. Snow is possible here."},
+{d:"27 Jan",w:"Wednesday",c:"ris",cl:"Rishikesh",t:"Dehradun → Rishikesh",ph:"triveni.jpg",b:[],cost:2750,spend:[["Dehradun scooty day 5",500],["Petrol",150],["Rishikesh scooty day 1",500],["Auto + bus to Rishikesh",400],["Porter / bags",200],["Food",1000]],bk:[["hotel2",""],["scooty2",""]],plan:[["09:00","Breakfast, check out (by 10 AM)","Luxury Inn by Stotrak Hotels Mussoorie","lux-building.jpg"],["10:00","Ride down to Dehradun, about 1.5 h","","road"],["11:45","Return scooty, take deposit back","Advance bike rental 64 Gandhi Rd Dehradun","advbike.jpg"],["12:15","Auto to ISBT, bus to Rishikesh, about 1.5 h","ISBT Dehradun","isbt.jpg"],["14:30","Auto to Laxman Jhula, 10 min uphill walk, check in","Crescent Moon Homestay Laxman Jhula Rishikesh","cm-room.jpg"],["16:00","Pick Rishikesh scooty","Laxmanjhula Bike Rentals Rishikesh","scooty"],["17:30","Triveni Ghat Ganga aarti","Triveni Ghat Rishikesh","triveni.jpg"],["19:30","Janki Setu light show","Janki Setu Rishikesh","laxmanjhula.jpg"]]},
+{d:"28 Jan",w:"Thursday",c:"ris",cl:"Rishikesh",t:"Rishikesh exploration",ph:"kunjapuri.jpg",b:[],cost:1800,spend:[["Scooty day 2",500],["Petrol",200],["Food and momos",1100]],plan:[["05:30","Ride to Kunjapuri Temple for sunrise, 25 km","Kunjapuri Temple","kunjapuri.jpg"],["09:30","Breakfast on the way back","","cafe"],["11:00","Goa Beach by the Ganga","Goa Beach Rishikesh","goabeach.jpg"],["13:00","Ram Jhula area, lunch","Ram Jhula Rishikesh","ramjhula.jpg"],["17:30","Sai Ghat aarti","Sai Ghat Rishikesh","triveni.jpg"],["19:30","Momos at Laxman Jhula (Darjeeling Momos)","Darjeeling Momos Laxman Jhula Rishikesh","laxmanjhula.jpg"]],note:"Kunjapuri is very cold at dawn: jacket, gloves, cap."},
+{d:"29 Jan",w:"Friday",c:"ris",cl:"Devprayag",t:"Devprayag day trip",ph:"devprayag.jpg",b:[],cost:2000,spend:[["Scooty day 3",500],["Petrol",400],["Food",1100]],plan:[["08:00","Ride to Devprayag, about 75 km, 2 to 2.5 h","Devprayag","road"],["10:30","Devprayag Sangam: Alaknanda and Bhagirathi become the Ganga","Devprayag Sangam","devprayag.jpg"],["11:30","Raghunath Temple","Raghunath Temple Devprayag","raghunath.jpg"],["12:30","Lunch in Devprayag","Devprayag","cafe"],["14:00","Ride back","","road"],["15:30","(Optional) Kaudiyala Beach on the way back","Kaudiyala beach Rishikesh","kaudiyala.jpg"],["18:00","Parmarth Niketan Ganga aarti, if back in time","Parmarth Niketan Rishikesh","parmarth.jpg"]],note:"Long hill ride both ways. Leave by 8 and start back by 2 to be home before dark. A cab is the easier choice; it costs extra and is not in the total."},
+{d:"30 Jan",w:"Saturday",c:"har",cl:"Return",t:"Rishikesh → Haridwar → Ludhiana",ph:"harkipauri.jpg",b:[],cost:1600,spend:[["Taxi / bus to Haridwar",300],["Auto home",200],["Food",900],["Chai and snacks",200]],bk:[["train2",""]],plan:[["08:00","Last breakfast at a café by the Ganga, short river walk","Ram Jhula Rishikesh","ramjhula.jpg"],["10:00","Return scooty, deposit back","Laxmanjhula Bike Rentals Rishikesh","scooty"],["10:30","Check out (by 11), pay Crescent Moon in cash","Crescent Moon Homestay Laxman Jhula Rishikesh","cm-room.jpg"],["11:00","Taxi or bus to Haridwar, about 45 min","","road"],["12:00","Har Ki Pauri and lunch","Har Ki Pauri Haridwar","harkipauri.jpg"],["14:15","Reach Haridwar station","Haridwar Junction railway station","ticket"],["14:45","Train 12053 Jan Shatabdi leaves","","train"],["19:38","Ludhiana, auto home. Trip ends with beautiful memories","Ludhiana Junction railway station","home"]],note:"Gurpreet's plan had a buffer day on 30 Jan and return on 31 Jan. You chose to come back on Saturday, so the buffer day is dropped: Parmarth aarti moved to 29 Jan and café hopping to this morning."}];
+const HOPS={0:"🚆 Overnight train 14632 · 9 h 30 m",1:"🛵 Scooty up the hill · 35 km · ~1.5 h",4:"🛵 Ride down 1.5 h · 🚌 Bus to Rishikesh 1.5 h",7:"🚕 Taxi to Haridwar 45 min · 🚆 Train 4 h 53 m"};
+const CL={travel:'c-travel',dun:'c-dun',mus:'c-mus',ris:'c-ris',har:'c-har'};
+const BK=[
+{id:"train1",ic:"🚆",kind:"Train there",t:"14632 Amritsar–Dehradun Express",st:"Not booked",rows:[["From","Ludhiana Jn (LDH), 00:15"],["Board","Friday 22 Jan night (IRCTC date: Sat 23 Jan)"],["To","Dehradun (DDN), 09:45, Sat 23 Jan"],["Time","9 h 30 m, overnight"],["Class","AC 3-tier (3A), General quota"],["Fare","₹685 × 2 = ₹1,370"],["Tip","Ask for 1 lower + 1 middle berth, or side lower + side upper"]],links:[["Seats for this date",L.go],["Book on IRCTC",L.irctc]]},
+{id:"train2",ic:"🚆",kind:"Train back",t:"12053 Haridwar–Amritsar Jan Shatabdi",st:"Not booked",rows:[["From","Haridwar Jn (HW), 14:45, Sat 30 Jan"],["To","Ludhiana Jn (LDH), 19:38"],["Time","4 h 53 m"],["Class","AC Chair Car (CC), General quota"],["Fare","₹510 × 2 = ₹1,020"],["Backup","14609 Hemkunt Express, Haridwar 18:23 → Ludhiana 23:55"]],links:[["Seats for this date",L.back],["Book on IRCTC",L.irctc]]},
+{id:"hotel0",ic:"🏨",kind:"Dehradun hotel",t:"Hotel O by OYO Status Inn",st:"Not booked",rows:[["Dates","Sat 23 → Sun 24 Jan · 1 night"],["Address","Rajpur Rd, near Cross Road Mall, Chironwali, Dehradun 248001"],["Phone","0124 620 1531 (OYO)"],["Check-in / out","12:00 PM / 11:00 AM. Ask for early check-in"],["Price","₹999 on OYO or Agoda (Booking.com ₹1,368)"],["Cancel","Free until 22 Jan"],["Rating","4.4 on Google, ~1,270 reviews. Some recent reviews: smoke smell, broken tap, rude staff"]],links:[["Book on OYO",L.oyo],["Map",L.map("Hotel O by OYO Status Inn Rajpur Road Dehradun")]]},
+{id:"hotel1",img:["lux-room.jpg","lux-building.jpg"],ic:"🏨",kind:"Mussoorie hotel",t:"Luxury Inn by Stotrak Hotels",st:"Chosen · EaseMyTrip",rows:[["Dates","Sun 24 → Wed 27 Jan · 3 nights"],["Address","Picture Place, The Mall Road, Mussoorie 248179"],["Phone","080915 00151"],["Check-in / out","2:00 PM / 10:00 AM"],["Price","₹6,162 for 3 nights (EaseMyTrip, code EMTGOOGLE)"],["Rating","4.7 on Google, 1,025 reviews. Valley view rooms, rooftop, scooty parking"],["Check","Booking confirmation email is in your inbox"]],links:[["Hotel page",L.lux],["My EaseMyTrip booking",L.emt],["Map",L.map("Luxury Inn by Stotrak Hotels Mussoorie")]]},
+{id:"hotel2",img:["cm-room.jpg","cm-bath.jpg"],ic:"🏨",kind:"Rishikesh hotel",t:"Crescent Moon Homestay",st:"Not booked · 1 room left",rows:[["Dates","Wed 27 → Sat 30 Jan · 3 nights"],["Room","Double Room, 1 full bed, 15 m², private kitchen, private bathroom, mountain view"],["Address","Laxman Jhula, Rishikesh 249302 (plus code 48FH+2PV)"],["Phone","091529 96560"],["Check-in / out","12–1 PM / 11:00 AM. Tell them your arrival time"],["Price","₹3,420 + ₹171 tax = ₹3,591"],["Pay","At the hotel, cash only. No prepayment"],["Cancel","Free before 22 Jan 2027"],["Rules","Adults only. Quiet hours 8 PM–9 AM. 10 min uphill walk, no taxi to door"],["Rating","9.2 on Booking.com, 120 reviews. Staff 9.8, comfort 9.4, value 9.4, clean 9.3, location 8.1"]],links:[["Book on Booking.com",L.cm],["Map",L.map("Crescent Moon Homestay Laxman Jhula Rishikesh"),1]]},
+{id:"scooty1",img:["advbike.jpg"],ic:"🛵",kind:"Scooty: Dehradun + Mussoorie",t:"Advance Bike Rental",st:"Call to fix",rows:[["Dates","Sat 23 → Wed 27 Jan · 5 days"],["Pick / drop","Pick 23 Jan ~10:15 AM · Return 27 Jan ~11:45 AM, same shop"],["Address","64 Gandhi Rd, Prince Chowk, near Dehradun railway station"],["Phone","098370 13185 · open 24 h"],["Price","About ₹500/day ≈ ₹2,500 + refundable deposit"],["Bring","Driving licence + Aadhaar. Ask for 2 helmets"],["Ask","OK to ride to Mussoorie? Fixed rate for 26 Jan?"],["Rating","5.0 on Google, 326 reviews (low reviews could not be opened)"],["Backup","Wheelstreet Bike Rental, opp. HP petrol pump · 4.9 (366)"]],links:[["Map",L.map("Advance bike rental 64 Gandhi Rd Dehradun")]]},
+{id:"scooty2",img:["laxmanjhula.jpg"],ic:"🛵",kind:"Scooty: Rishikesh",t:"Laxmanjhula Bike Rentals",st:"Call to fix",rows:[["Dates","Wed 27 Jan ~4 PM → Sat 30 Jan 10 AM · 3 days"],["Used for","Triveni aarti, Kunjapuri sunrise, Devprayag day trip"],["Address","Opposite taxi stand, Laxman Jhula"],["Phone","075001 30809"],["Price","About ₹500/day ≈ ₹1,500 + refundable deposit. Ask if OK to ride to Devprayag"],["Rating","5.0 on Google, 195 reviews, no bad ones"],["Backup","Bajrangi · 4.9 (283) · 092505 01947"]],links:[["Map",L.map("Laxmanjhula Bike Rentals Rishikesh")]]}];
+const BKM=Object.fromEntries(BK.map(b=>[b.id,b]));
+const tk=b=>`<section class="tk ${b.ic==='🚆'?'train':''}" id="bk-${b.id}"><div class="bkh"><span class="bki">${b.ic}</span><span><small>${b.kind}</small><b>${b.links?`<a class="tl" href="${b.links[0][1]}">${b.t} ↗</a>`:b.t}</b></span><span class="bst ${/Not|Call/.test(b.st)?'todo':'ok'}">${b.st}</span></div>${b.img?`<div class="tkp">${b.img.map(x=>`<img src="img/${x}" alt="">`).join('')}</div>`:''}${kv(b.rows)}${tlk(b.links&&b.links.slice(1))}</section>`;
+const RM=$('days');
+let html='<svg aria-hidden="true"></svg>';
+html+=`<span class="mk"><span class="pin" style="display:grid;place-items:center;font-size:30px;background:var(--card)">🏠</span><span class="num">Start</span></span><article class="dc wide"><div class="dtop"><span class="when">Before Fri 22 Jan</span><span class="chip c-travel">Book &amp; pack</span><h3>Before you go: book, pack, and the route</h3></div><div class="prep" id="prep"></div><div class="mapin"><b>Route map, real scale</b><div class="fig" id="ridge"></div></div></article>`;
+days.forEach((x,i)=>{html+=`<span class="mk"><span class="pin">${pic(x.ph)}</span><span class="num">Day ${i+1}</span></span><article class="dc"><div class="dtop"><span class="when">${x.d} · ${x.w}</span><span class="chip ${CL[x.c]}">${x.cl}</span><span class="cost">${rs(x.cost)}</span><h3>${x.t}</h3></div><ol class="sched">${x.plan.map(p=>`<li><time>${p[0]}</time><span class="th">${pic(p[3])}</span><span class="tx">${p[2]?`<a class="what" href="${L.map(p[2])}">${p[1]}</a>`:`<span class="what">${p[1]}</span>`}${p[2]?`<span class="where">📍 <a href="${L.map(p[2])}">${p[2].replace(/ (Mussoorie|Rishikesh|Dehradun|Haridwar|Landour)$/,'')}</a></span>`:''}</span></li>`).join('')}</ol>${x.note?`<div class="dnote">${x.note}</div>`:''}${(x.bk||[]).map(b=>tk(BKM[b[0]])).join('')}<div class="dmore"><span>Spend today: ${x.spend.map(s=>s[0]+' '+rs(s[1])).join(' · ')}</span></div><span class="ph">${pic(x.ph)}</span></article>`;
+ if(HOPS[i])html+=`<span class="mk"></span><div class="hop"><b>${HOPS[i]}</b></div>`});
+html+=`<span class="mk"><span class="pin" style="display:grid;place-items:center;font-size:30px;background:var(--card)">🏠</span><span class="num">Home</span></span><article class="dc wide"><div class="dtop"><span class="when">Sat 30 Jan, 19:38</span><span class="chip c-har">Back home</span><h3>Whole trip cost for 2 people</h3></div><div class="money"><div class="donut"><svg id="donut" viewBox="0 0 200 200"></svg><div class="mid"><b id="tot2"></b><span>for 2 people</span></div></div><div class="legend" id="legend"></div></div></article>`;
+RM.innerHTML=html;
+const roadDraw=()=>{const B=RM.getBoundingClientRect(),sv=RM.firstElementChild,w=sv.getBoundingClientRect().width;
+ const pins=[...RM.querySelectorAll('.pin')].map(p=>{const r=p.getBoundingClientRect();return [r.left-B.left+r.width/2,r.top-B.top+r.height/2]});
+ if(!pins.length)return;let d=`M${pins[0][0]} ${pins[0][1]}`;
+ for(let i=1;i<pins.length;i++){const[a,b]=pins[i-1],[x,y]=pins[i],k=(i%2?1:-1)*w*.28,m=(b+y)/2;d+=` C${a+k} ${b+(m-b)*.5} ${x+k} ${m+(y-m)*.5} ${x} ${y}`}
+ sv.setAttribute('viewBox',`0 0 ${w} ${B.height}`);
+ sv.innerHTML=`<path d="${d}" fill="none" stroke="#3d4347" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5b6166" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f3d36b" stroke-width="2.5" stroke-dasharray="12 10"/>`};
+const rro=new ResizeObserver(roadDraw);rro.observe(RM);RM.querySelectorAll('img').forEach(im=>im.addEventListener('load',roadDraw));
+
+const hotels=[
+{n:"Hotel O Status Inn (OYO)",place:"Dehradun",nights:"23–24 Jan · 1 night",price:999,score:"4.4",src:"Google · ~1,270 reviews",img:null,ic:"bed",cls:"c-dun",subs:[["₹999","OYO / Agoda"],["12 PM","check-in"],["Free","cancel till 22 Jan"]],kv:[["Where","Rajpur Rd, near Cross Road Mall, Dehradun · 0124 620 1531"],["Price","₹999 on OYO or Agoda (Booking.com charges ₹1,368)"],["Know","Some recent reviews mention a smoke smell, a broken tap and rude staff. Fine for one night after the train"],["Status","Not booked yet"]],links:[["OYO",L.oyo],["Map",L.map("Hotel O Status Inn Rajpur Road Dehradun"),1]]},
+{n:"Luxury Inn by Stotrak",place:"Mussoorie",nights:"24–27 Jan · 3 nights",price:6162,score:"4.7",src:"Google · 1,025 reviews",img:["lux-room.jpg","lux-building.jpg"],cls:"c-mus",subs:[["3-star","hotel"],["Valley","view rooms"],["Rooftop","seating"],["Parking","for scooty"]],kv:[["Where","Picture Place, The Mall Road, Mussoorie 248179 · 080915 00151"],["Price","₹6,162 for 3 nights on EaseMyTrip (code EMTGOOGLE)"],["Check-in / out","2:00 PM / 10:00 AM"],["Status","Chosen. Check the confirmation email"]],links:[["My EaseMyTrip booking",L.emt],["Map and photos",L.map("Luxury Inn by Stotrak Hotels Mussoorie"),1]]},
+{n:"Crescent Moon Homestay",place:"Rishikesh",nights:"27–30 Jan · 3 nights",price:3591,score:"9.2",src:"Booking.com · 120 reviews",img:["cm-room.jpg","cm-bath.jpg"],cls:"c-ris",subs:[["9.8","Staff"],["9.4","Comfort"],["9.4","Value"],["9.3","Clean"],["8.1","Location"]],kv:[["Room","Double Room, private kitchen, mountain view, adults only · 091529 96560"],["Price","₹3,420 + ₹171 tax = ₹3,591. Cash only, pay at the hotel"],["Cancel","Free until 22 Jan"],["Know","10 min uphill walk from Laxman Jhula, no taxi to door. Quiet hours 8 PM–9 AM"]],warn:"Only 1 room left at this price when checked on 6 Dec.",links:[["Book on Booking.com",L.cm],["Map",L.map("Crescent Moon Homestay Laxman Jhula Rishikesh"),1]]}];
+
+const route=[["Ludhiana","Fri night",null,"place:Ludhiana"],["Dehradun","1 night","robbers.jpg","place:Dehradun"],["Mussoorie","3 nights","mussoorie.jpg","place:Mussoorie"],["Rishikesh","3 nights","ramjhula.jpg","place:Rishikesh"],["Haridwar","30 Jan","harkipauri.jpg","place:Haridwar"]];
+
+const dest=[["Robber's Cave","Dehradun","robbers.jpg",1],["Mall Road","Mussoorie","mussoorie.jpg",2],["George Everest","Mussoorie","georgeeverest.jpg",3],["Surkanda Devi","Dhanaulti","surkanda.jpg",4],["Lal Tibba","Landour","laltibba.jpg",4],["Ram Jhula","Rishikesh","ramjhula.jpg",5],["Triveni Ghat","Rishikesh","triveni.jpg",6],["Kunjapuri","Rishikesh","kunjapuri.jpg",7],["Devprayag","Sangam","devprayag.jpg",7],["Har Ki Pauri","Haridwar","harkipauri.jpg",8]];
+
+const groups=[
+{k:"Stay",col:"#1f6b45",items:[["Status Inn, Dehradun, 1 night",999,1],["Luxury Inn, Mussoorie, 3 nights",6162,1],["Crescent Moon, Rishikesh, 3 nights",3591,1]]},
+{k:"Travel",col:"#2a8fc4",items:[["Train there, 14632 AC 3-tier, 685 × 2",1370,1],["Train back, 12053 AC chair, 510 × 2",1020,1],["Scooty: Dehradun + Mussoorie 5 days × 500",2500,0],["Scooty: Rishikesh 3 days × 500",1500,0],["Petrol",1550,0],["Autos, bus and taxi: home ↔ station 400, Dehradun → Rishikesh 400, to Haridwar 300, porter 200",1300,0]]},
+{k:"Food",col:"#e8a317",items:[["About ₹1,000 a day × 8 days, chai and snacks",8800,0]]},
+{k:"Fun & gifts",col:"#c2385e",items:[["Entry tickets: Robber's Cave, Lal Tibba telescope, George Everest, Surkanda ropeway, Eco Park",1250,0],["Sweets and gifts for family",1500,0],["IRCTC booking fees",100,0]]}];
+groups.forEach(g=>g.sum=g.items.reduce((a,b)=>a+b[1],0));
+const total=groups.reduce((a,g)=>a+g.sum,0),live=groups.flatMap(g=>g.items).filter(x=>x[2]).reduce((a,b)=>a+b[1],0);
+$('tot').textContent=rs(total);$('tot2').textContent=rs(total);
+let a0=-Math.PI/2;const R=88,r=60;
+$('donut').innerHTML=groups.map((g,i)=>{const a1=a0+g.sum/total*Math.PI*2,p=(a,q)=>`${(100+q*Math.cos(a)).toFixed(2)} ${(100+q*Math.sin(a)).toFixed(2)}`,big=a1-a0>Math.PI?1:0,d=`M${p(a0,R)} A${R} ${R} 0 ${big} 1 ${p(a1,R)} L${p(a1,r)} A${r} ${r} 0 ${big} 0 ${p(a0,r)}Z`;a0=a1;return `<path class="seg" d="${d}" fill="${g.col}" stroke="var(--bg)" stroke-width="2" data-open="money:${i}"><title>${g.k} ${rs(g.sum)}</title></path>`}).join('');
+$('legend').innerHTML=groups.map((g,i)=>{const lv=g.items.filter(x=>x[2]).reduce((a,b)=>a+b[1],0);return `<button class="lg" data-open="money:${i}"><span class="dot" style="background:${g.col}"></span><span><b>${g.k}</b><small>${Math.round(g.sum/total*100)}% · ${lv?rs(lv)+' live price':'estimate'}</small></span><i>${rs(g.sum)}</i></button>`}).join('')+`<div class="hint">Live prices ${rs(live)} · estimates ${rs(total-live)}<div class="split"><span style="width:${live/total*100}%;background:var(--green)"></span><span style="flex:1;background:var(--gold)"></span></div></div>`;
+
+const todo=[
+{t:"Train there",s:"IRCTC · date 23 Jan",ic:"ticket",body:`<p><b>14632 Amritsar–Dehradun Express</b><br>Ludhiana 00:15 → Dehradun 09:45 · AC 3-tier ₹685 each.</p><p>Board on <b>Friday 22 Jan night</b>. On IRCTC pick <b>23 Jan</b>, because it leaves just after midnight.</p>`,links:[["Book on IRCTC",L.irctc],["Check seats",L.go,1]]},
+{t:"Train back",s:"IRCTC · 30 Jan",ic:"train",body:`<p><b>12053 Jan Shatabdi</b><br>Haridwar 14:45 → Ludhiana 19:38 · AC chair ₹510 each.</p><p>Backup: 14609 Hemkunt Express, Haridwar 18:23 → Ludhiana 23:55.</p>`,links:[["Book on IRCTC",L.irctc],["Check seats",L.back,1]]},
+{t:"Dehradun hotel",s:"OYO · 23–24 Jan",ic:"bed",body:`<p><b>Hotel O Status Inn</b>, Rajpur Road. ₹999 on OYO or Agoda, free cancel until 22 Jan. Ask for early check-in, you arrive about 10 AM.</p>`,links:[["OYO",L.oyo]]},
+{t:"Crescent Moon",s:"Booking.com · 27–30 Jan",ic:"bed",body:`<p>Book the <b>Double Room</b>, ₹3,591 for 3 nights, no prepayment, free cancel until 22 Jan. Pay cash at the hotel.</p>`,warn:"Only 1 room left at this price.",links:[["Book now",L.cm]]},
+{t:"Scooty shops",s:"Call a week before",ic:"scooty",body:`<dl class="kv"><dt>Dehradun + Mussoorie</dt><dd><b>Advance Bike Rental</b>, 64 Gandhi Rd, near the station<br>5.0 from 326 reviews · <b>098370 13185</b><br>23–27 Jan, ride it up to Mussoorie and back</dd><dt>Rishikesh</dt><dd><b>Laxmanjhula Bike Rentals</b>, opp. taxi stand<br>5.0 from 195 reviews · <b>075001 30809</b><br>27–30 Jan</dd></dl><p>Ask if riding to Mussoorie is OK and fix the 26 Jan rate.</p>`,links:[["Dehradun shop map",L.map("Advance bike rental 64 Gandhi Rd Dehradun")],["Rishikesh shop map",L.map("Laxmanjhula Bike Rentals Rishikesh"),1]]},
+{t:"Pack",s:"Warm clothes, IDs, ₹15,000 cash",ic:"coat",body:`<ul><li>Jackets, thermals, gloves, caps, warm socks, shoes with grip</li><li>Both Aadhaar cards and a driving licence</li><li>About ₹15,000 cash for Crescent Moon, scooty rent and deposits, dhabas</li><li>Check the Mussoorie snow forecast 2–3 days before</li></ul>`}];
+$('prep').innerHTML=todo.map(x=>`<div class="pi">${svg(x.ic)}<div><b>${x.links?`<a class="tl" href="${x.links[0][1]}">${x.t} ↗</a>`:x.t}</b><small>${x.s}</small>${x.ic==="coat"?`<div class="pbody">${x.body}</div>`:`<div class="pbody">Full details are on the day you use it below.</div>`}${x.warn?`<div class="warn">${x.warn}</div>`:''}${tlk(x.links&&x.links.slice(1))}</div></div>`).join('');
+
+const places={
+Ludhiana:{d:"Start and end",ph:"train",b:`<p>Leave on <b>Friday 22 Jan night</b>, train at 00:15. Back on <b>Saturday 30 Jan</b> at 19:38.</p>`,go:"day:0"},
+Dehradun:{d:"23 Jan · 1 night",ph:"robbers.jpg",b:`<p>Train reaches at 09:45. Night at <b>Status Inn</b>, Rajpur Road. Pick the scooty here. Robber's Cave and Paltan Bazaar.</p>`,go:"day:1"},
+Mussoorie:{d:"24–27 Jan · 3 nights",ph:"mussoorie.jpg",b:`<p>Stay at <b>Luxury Inn</b>, Mall Road. Same scooty from Dehradun. Landour, Lal Tibba, Dalai Hills, George Everest, Surkanda Devi and Dhanaulti.</p>`,go:"hotel:1"},
+Rishikesh:{d:"27–30 Jan · 3 nights",ph:"ramjhula.jpg",b:`<p>Stay at <b>Crescent Moon</b>, Laxman Jhula. Triveni and Sai Ghat aarti, Janki Setu, Kunjapuri sunrise, Goa Beach, Devprayag day trip.</p>`,go:"hotel:2"},
+Haridwar:{d:"30 Jan · last stop",ph:"harkipauri.jpg",b:`<p>Har Ki Pauri and lunch, then train 12053 at 14:45.</p>`,go:"day:8"}};
+
+const sheet=$('sheet'),body=$('sheetBody');let last=null;
+function render(key){const[type,v]=key.split(':');let h='';
+ if(type==='day'){const x=days[v],i=+v;h=`<div class="art">${pic(x.ph)}</div><div class="pb"><span class="chip ${CL[x.c]}">${x.d} · ${x.w} · ${x.cl}</span><h3>${x.t}</h3><dl class="tl">${x.plan.map(p=>`<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join('')}</dl>${x.note?`<div class="warn">${x.note}</div>`:''}<table class="items">${x.spend.map(s=>`<tr><td>${s[0]}</td><td>${rs(s[1])}</td></tr>`).join('')}<tr><td><b>Day spend</b></td><td>${rs(x.cost)}</td></tr></table>${lk(x.links)}<div class="btns">${i>0?`<button class="btn o" data-open="day:${i-1}">← ${days[i-1].d}</button>`:''}${i<days.length-1?`<button class="btn o" data-open="day:${i+1}">${days[i+1].d} →</button>`:''}</div></div>`}
+ if(type==='hotel'){const x=hotels[v];h=`${x.img?`<div class="gal">${x.img.map(s=>`<img src="img/${s}" alt="${x.n}">`).join('')}</div>`:`<div class="art">${svg(x.ic)}</div>`}<div class="pb"><span class="chip ${x.cls}">${x.place} · ${x.nights}</span><h3>${x.n}</h3><div><b style="font:700 20px Outfit">${x.score}</b> · ${x.src}</div><div class="sub">${x.subs.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>${kv(x.kv)}${x.warn?`<div class="warn">${x.warn}</div>`:''}${lk(x.links)}</div>`}
+ if(type==='money'){const gs=v==='all'?groups:[groups[v]];h=`<div class="pb"><span class="chip c-mus">${v==='all'?'Whole trip, 2 people':Math.round(gs[0].sum/total*100)+'% of the trip'}</span><h3>${v==='all'?'Every rupee':gs[0].k} · ${rs(v==='all'?total:gs[0].sum)}</h3>${gs.map(g=>`${v==='all'?`<p style="margin:14px 0 0"><span class="dot" style="display:inline-block;vertical-align:-2px;background:${g.col}"></span> <b>${g.k}</b> · ${rs(g.sum)}</p>`:''}<table class="items">${g.items.map(s=>`<tr><td>${s[0]} <small style="color:var(--soft)">${s[2]?'✓ live':'estimate'}</small></td><td>${rs(s[1])}</td></tr>`).join('')}</table>`).join('')}<div class="warn">Rafting not included: add about ₹1,200 if you do it.</div></div>`}
+ if(type==='todo'){const x=todo[v];h=`<div class="art">${svg(x.ic)}</div><div class="pb"><span class="chip c-travel">${x.s}</span><h3>${x.t}</h3>${x.body}${x.warn?`<div class="warn">${x.warn}</div>`:''}${lk(x.links)}</div>`}
+ if(type==='dest'){const x=dest[v],dd=days[x[3]];h=`<div class="art"><img src="img/${x[2]}" alt="${x[0]}"></div><div class="pb"><span class="chip ${CL[dd.c]}">${x[1]}</span><h3>${x[0]}</h3><p>On <b>${dd.d} (${dd.w})</b>: ${dd.t}.</p>${lk([["Map",L.map(x[0]+' '+x[1])]])}<div class="btns"><button class="btn o" data-open="day:${x[3]}">See that day</button></div></div>`}
+ if(type==='place'){const x=places[v];h=`<div class="art">${pic(x.ph)}</div><div class="pb"><span class="chip c-mus">${x.d}</span><h3>${v}</h3>${x.b}<div class="btns"><button class="btn" data-open="${x.go}">More</button></div></div>`}
+ body.innerHTML=h;sheet.hidden=false;sheet.querySelector('.sp').scrollTop=0;document.body.style.overflow='hidden';sheet.querySelector('.x').focus()}
+function close(){sheet.hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){if(sheet.hidden)last=o;render(o.dataset.open);return}if(e.target.closest('[data-close]')||e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close();const st=e.target.closest&&e.target.closest('.stop');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();last=st;render(st.dataset.open)}});
+
+const s=$('ridge');
+const P={LDH:[75.85,30.90],AMB:[76.78,30.38],SRE:[77.55,29.96],RK:[77.89,29.87],HW:[78.171,29.956],RWL:[78.23,30.02],DOI:[78.12,30.18],DDN:[78.033,30.316],MUS:[78.0823,30.4534],RIS:[78.30,30.103],LXJ:[78.330,30.126],KEM:[78.036,30.484],KUN:[78.361,30.195]};
+const GANGA=[[78.60,30.15],[78.45,30.14],[78.39,30.14],[78.33,30.122],[78.30,30.10],[78.26,30.06],[78.22,30.01],[78.175,29.96],[78.15,29.88],[78.14,29.70]];
+const YAMUNA=[[77.70,30.62],[77.62,30.44],[77.50,30.30],[77.32,30.14],[77.25,29.95],[77.20,29.70]];
+const SUTLEJ=[[76.55,31.25],[76.2,31.06],[75.95,31.0],[75.55,30.98]];
+const HILLS=[[76.3,31.2],[76.9,30.75],[77.35,30.55],[77.75,30.4],[78.0,30.27],[78.2,30.15],[78.45,30.0],[78.8,29.9],[78.8,31.2]];
+const MUSR=[[77.8,30.41],[77.95,30.43],[78.1,30.42],[78.3,30.36],[78.55,30.28],[78.55,30.52],[77.8,30.52]];
+const SHIV=[[77.8,30.24],[78.0,30.22],[78.1,30.14],[78.17,30.05],[78.12,29.99],[77.95,30.05],[77.8,30.12]];
+const RAIL=['LDH','AMB','SRE','RK','HW','RWL','DOI','DDN'];
+const OV={l0:75.55,l1:78.8,t0:29.68,t1:31.15},IN={l0:77.8,l1:78.55,t0:29.9,t1:30.53};
+const fit=(b,x,y,w,h)=>{const k=.864,sx=(b.l1-b.l0)*k,sy=b.t1-b.t0,sc=Math.min(w/sx,h/sy),ox=x+(w-sx*sc)/2,oy=y+(h-sy*sc)/2;const f=([lo,la])=>[ox+(lo-b.l0)*k*sc,oy+(b.t1-la)*sc];f.sc=sc;f.box=[ox,oy,sx*sc,sy*sc];return f};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<700;
+ const o=n?fit(OV,0,0,W,H*.36):fit(OV,0,8,W*.5,H-16), m=n?fit(IN,0,H*.4,W,H*.6):fit(IN,W*.53,0,W*.47,H);
+ const line=(f,pts)=>'M'+pts.map(p=>f(p).map(v=>v.toFixed(1)).join(' ')).join(' L');
+ const poly=(f,pts)=>line(f,pts)+'Z';
+ const T=(x,y,t,o2={})=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o2.a||'middle'}" fill="${o2.c||'var(--ink)'}" font-size="${o2.s||13}" ${o2.b?'font-family="Outfit" font-weight="600"':''} style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${t}</text>`;
+ const peaks=(f,pts)=>pts.map(p=>{const[x,y]=f(p);return `<path d="M${x-6} ${y+4} L${x} ${y-5} L${x+6} ${y+4}" stroke="var(--hillink)" stroke-width="1.5" fill="none"/>`}).join('');
+ const [ix,iy]=o([IN.l0,IN.t1]),[ix2,iy2]=o([IN.l1,IN.t0]),[mx,my,mw,mh]=m.box;
+ let g='';
+ // overview
+ g+=`<path d="${poly(o,HILLS)}" fill="var(--hill)"/>`+peaks(o,[[77.0,30.95],[77.5,30.78],[78.1,30.85],[78.5,30.6],[76.6,31.1],[78.5,30.95]]);
+ g+=[SUTLEJ,YAMUNA,GANGA].map(r=>`<path d="${line(o,r)}" stroke="var(--river)" stroke-width="2.5" fill="none"/>`).join('');
+ g+=`<path d="${line(o,RAIL.map(k=>P[k]))}" stroke="var(--rail)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>`;
+ [['Punjab',[76.1,30.62]],['Haryana',[76.95,30.05]],['Uttarakhand',[77.9,30.8]],['Uttar Pradesh',[77.3,29.76]]].forEach(([t,p])=>{const[x,y]=o(p);g+=T(x,y,t,{c:'var(--soft)',s:12})});
+ [['Ambala',P.AMB],['Saharanpur',P.SRE]].forEach(([t,p])=>{const[x,y]=o(p);g+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--ink)"/>`+T(x,y+16,t,{c:'var(--soft)',s:11})});
+ {const[x,y]=o(P.LDH);g+=`<g class="stop" tabindex="0" role="button" aria-label="Ludhiana" data-open="place:Ludhiana"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="8" fill="var(--gold)" stroke="var(--card)" stroke-width="3"/>${T(x+12,y-12,'Ludhiana',{a:'start',b:1,s:16})}${T(x+12,y+22,'home · Fri night train',{a:'start',c:'var(--soft)',s:12})}</g>`}
+ {const[a,b]=o(P.SRE),[c,d]=o(P.AMB);g+=T((a+c)/2-8,(b+d)/2-8,'train ~9 h',{c:'var(--soft)',s:12,a:'end'})}
+ g+=`<rect x="${ix}" y="${iy}" width="${ix2-ix}" height="${iy2-iy}" fill="none" stroke="var(--gold)" stroke-width="1.5"/>`;
+ g+=n?`<path d="M${ix} ${iy2} L${mx} ${my} M${ix2} ${iy2} L${mx+mw} ${my}" stroke="var(--gold)" stroke-width="1" opacity=".5"/>`:`<path d="M${ix2} ${iy} L${mx} ${my} M${ix2} ${iy2} L${mx} ${my+mh}" stroke="var(--gold)" stroke-width="1" opacity=".5"/>`;
+ // inset
+ g+=`<rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="12" fill="var(--mapbg)" stroke="var(--gold)" stroke-width="1.5"/>`;
+ g+=`<clipPath id="ck"><rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="12"/></clipPath><g clip-path="url(#ck)">`;
+ g+=`<path d="${poly(m,MUSR)}" fill="var(--hill2)"/>`+peaks(m,[[77.88,30.48],[78.0,30.5],[78.2,30.46],[78.35,30.42],[78.48,30.36],[78.45,30.47]]);
+ g+=`<path d="${poly(m,SHIV)}" fill="var(--hill)"/>`+peaks(m,[[77.9,30.17],[78.02,30.15],[78.1,30.07]]);
+ g+=`<path d="${line(m,GANGA)}" stroke="var(--river)" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ g+=`<path d="${line(m,['HW','RWL','DOI','DDN'].map(k=>P[k]))}" stroke="var(--rail)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>`;
+ const roads=[[P.DDN,[78.06,30.36],[78.045,30.39],[78.085,30.42],P.MUS],[P.DDN,P.DOI,[78.22,30.12],P.RIS,P.LXJ],[P.RIS,[78.24,30.04],P.HW],[P.MUS,P.KEM]];
+ g+=roads.map(r=>`<path d="${line(m,r)}" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linejoin="round"/>`).join('');
+ g+='</g>';
+ {const[x,y]=m([77.84,30.46]);g+=T(x,y,'Mussoorie hills',{a:'start',c:'var(--soft)',s:12})}
+ {const[x,y]=m([77.84,30.10]);g+=T(x,y,'Shivalik hills',{a:'start',c:'var(--soft)',s:12})}
+ {const[x,y]=m([78.20,29.93]);g+=T(x+8,y,'Ganga',{a:'start',c:'var(--river)',s:12})}
+ [['Dhanaulti',[78.244,30.426],'start',8,4],['Kunjapuri',P.KUN,'start',8,4]].forEach(([t,p,a,dx,dy])=>{const[x,y]=m(p);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/>`+T(x+dx,y+dy,t,{a,c:'var(--soft)',s:12})});
+ const st=[['Mussoorie','24–27 Jan · Luxury Inn',P.MUS,'start',12,-10],['Dehradun','23 Jan · Status Inn, 1 night',P.DDN,'end',-12,4],['Rishikesh','27–30 Jan · Crescent Moon',P.LXJ,'start',12,-10],['Haridwar','30 Jan · train home',P.HW,'end',-12,4]];
+ g+=st.map(([t,d,p,a,dx,dy])=>{const[x,y]=m(p);return `<g class="stop" tabindex="0" role="button" aria-label="${t}, ${d}" data-open="place:${t}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="8" fill="var(--gold)" stroke="var(--card)" stroke-width="3"/>${T(x+dx,y+dy,t,{a,b:1,s:16})}${T(x+dx,y+dy+17,d,{a,c:'var(--soft)',s:12})}</g>`}).join('');
+ const km10=10/111*m.sc;g+=`<path d="M${mx+mw-14-km10} ${my+mh-14} h${km10}" stroke="var(--ink)" stroke-width="2"/>`+T(mx+mw-14-km10/2,my+mh-20,'10 km',{s:11});
+ g+=`<path d="M${mx+mw-20} ${my+34} l6 -18 l6 18 l-6 -5Z" fill="var(--ink)"/>`+T(mx+mw-14,my+48,'N',{s:11});
+ g+=T(mx+12,my+mh-30,'— train   — road',{a:'start',c:'var(--soft)',s:11});
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+ const lg=s.querySelector('svg text:last-of-type');};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
